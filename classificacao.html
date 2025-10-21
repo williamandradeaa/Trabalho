@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classificação de Clientes com Machine Learning</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.7;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #222;
+    }
+
+    header p {
+      color: #666;
+      max-width: 700px;
+      margin: 0.5rem auto 1rem auto;
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #00bcd4;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .voltar:hover {
+      color: #007c91;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      color: #00bcd4;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+    }
+
+    .imagens {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .imagens img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .botao {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #00bcd4;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .botao:hover {
+      background-color: #007c91;
+    }
+
+    pre {
+      background: #f0f0f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Classificação de Clientes com Machine Learning</h1>
+    <p>Uso de K-Means para segmentar clientes com base em comportamento de compra e valor gasto anual.</p>
+    <a class="voltar" href="Portfólio.html">← Voltar ao Portfólio</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Objetivo do Projeto</h2>
+      <p>O objetivo deste projeto foi aplicar técnicas de aprendizado não supervisionado para identificar diferentes grupos de clientes com base em seus padrões de compra e valor gasto anual, auxiliando estratégias de marketing e retenção.</p>
+    </section>
+
+    <section>
+      <h2>Ferramentas e Bibliotecas</h2>
+      <ul>
+        <li><b>Python:</b> Linguagem utilizada para análise e modelagem.</li>
+        <li><b>Pandas e NumPy:</b> Manipulação e processamento de dados.</li>
+        <li><b>Scikit-learn:</b> Implementação do algoritmo K-Means.</li>
+        <li><b>Matplotlib e Seaborn:</b> Criação de gráficos e visualização dos clusters.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Etapas do Projeto</h2>
+      <ul>
+        <li>Limpeza e padronização dos dados.</li>
+        <li>Análise exploratória para entender o comportamento dos clientes.</li>
+        <li>Normalização das variáveis numéricas.</li>
+        <li>Aplicação do algoritmo K-Means com número ótimo de clusters.</li>
+        <li>Visualização dos grupos formados e interpretação dos resultados.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Exemplo de Código</h2>
+      <pre><code>import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+
+# Carregar dados
+dados = pd.read_csv('clientes.csv')
+
+# Selecionar variáveis relevantes
+X = dados[['gasto_anual', 'frequencia_compras']]
+
+# Normalizar dados
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Definir número de clusters (exemplo: 3)
+kmeans = KMeans(n_clusters=3, random_state=42)
+dados['cluster'] = kmeans.fit_predict(X_scaled)
+
+# Visualizar clusters
+plt.scatter(dados['gasto_anual'], dados['frequencia_compras'], c=dados['cluster'])
+plt.xlabel('Gasto Anual')
+plt.ylabel('Frequência de Compras')
+plt.title('Segmentação de Clientes com K-Means')
+plt.show()
+</code></pre>
+    </section>
+
+    <section>
+      <h2>Resultados e Insights</h2>
+      <p>O algoritmo K-Means conseguiu segmentar os clientes em três grupos principais, representando perfis distintos:</p>
+      <ul>
+        <li><b>Cluster 1:</b> Clientes de alto valor e alta frequência de compra.</li>
+        <li><b>Cluster 2:</b> Compradores moderados e regulares.</li>
+        <li><b>Cluster 3:</b> Clientes ocasionais com baixo gasto.</li>
+      </ul>
+      <p>Esses insights permitem criar campanhas de marketing mais direcionadas e personalizadas.</p>
+    </section>
+
+    <section>
+      <h2>Visualizações</h2>
+      <div class="imagens">
+        <img src="img/segmen.png" alt="Clusters de Clientes - K-Means">
+        <img src="img/distribuição.png" alt="Distribuição dos Clientes por Cluster">
+      </div>
+    </section>
+
+   
+
+  <footer>
+    <p>&copy; 2025 - Meu Portfólio de Ciência de Dados</p>
+  </footer>
+    </main>
+</body>
+</html>

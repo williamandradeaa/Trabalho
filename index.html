@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Portfólio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      background-color: #f5f5f5;
+      color: #333;
+      display: flex;
+    }
+
+    /* MENU LATERAL */
+    nav {
+      width: 220px;
+      background-color: #333;
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    nav ul {
+      list-style: none;
+      width: 100%;
+    }
+
+    nav ul li {
+      width: 100%;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    nav ul li a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #00bcd4;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      margin-left: 220px;
+      padding: 2rem;
+      flex: 1;
+      max-width: 1000px;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    /* SOBRE MIM */
+    #sobre {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    #sobre img {
+      width: 70%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    #sobre .texto {
+      flex: 1;
+      min-width: 1000px;
+    }
+
+    #sobre h2 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    #sobre p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* FORMAÇÃO */
+    #formacao ul {
+      list-style: disc;
+      margin-left: 20px;
+    }
+
+    /* PORTFÓLIO */
+    #portfolio a {
+      display: block;
+      color: #00bcd4;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+
+    #portfolio a:hover {
+      color: #007c91;
+    }
+
+    /* CONTATO */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #00bcd4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #333;
+      color: white;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      nav ul {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        margin-left: 0;
+      }
+
+      #sobre {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #sobre img {
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Meu Portfólio</h1>
+    <ul>
+      <li><a href="#sobre">Sobre Mim</a></li>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="Portfólio.html">Portfólio</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="sobre">
+      <div class="foto">
+        <img src="img/minha foto.jpg" alt="Minha foto">
+      </div>
+      <div class="texto">
+        <h2>Sobre Mim</h2>
+        <p>Olá! Me chamo william. Sou apaixonado por tecnologia,
+        Tenho como hobby surf,motocross,criar projetos pessoais e aprender novas linguagens de programação. entre meus projetos já fiz uma rede social local,criei app para mobile,sites institucionais,e-commerce e diversos outros projetos.agora focado em aprender mais sobre análise de dados/ciência de dados,construção de modelos de machine learning e aplicaçao de ia no dia a dia para soluções de negócio.</p>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <h2>Formação</h2>
+      <ul>
+        <li>Graduação em Eng.Software - Uninter</li>
+        <li>Ferramentas No-code</li>
+        <li>Cursos de Desenvolvimento</li>
+        <li>Desenvolvimento Web,Mobile,Desktop</li>
+      </ul>
+    </section>
+
+    <section id="portfolio">
+      <h2>Portfólio</h2>
+      <a href="Analise vendas.html" target="_blank">Análise de Vendas com Python</a>
+      <a href="Predicao.html" target="_blank">Predição de Preços de Imóveis</a>
+      <a href="desempenho.html" target="_blank">Dashboard de Desempenho no Power BI</a>
+      <a href="classificacao.html" target="_blank">Classificação de Clientes com Machine Learning</a>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <form id="contatoForm">
+        <input type="text" id="nome" placeholder="Nome">
+        <input type="email" id="email" placeholder="E-mail">
+        <textarea id="mensagem" placeholder="Mensagem"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>&copy; Meu Portfólio</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('contatoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      
+      if (!nome || !email || !mensagem) {
+        alert("Por favor, preencha todos os campos.");
+        return;
+      }
+      
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert("Por favor, insira um e-mail válido.");
+        return;
+      }
+      
+      alert("Mensagem enviada com sucesso!");
+      document.getElementById('contatoForm').reset();
+    });
+  </script>
+
+</body>
+</html>
